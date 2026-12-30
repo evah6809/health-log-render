@@ -1,0 +1,5 @@
+password:
+V4iZDHAef2QfFa66zNw1NgHYREI5M9A9
+
+Internal Database URL
+postgresql://health_log_db_9qd8_user:V4iZDHAef2QfFa66zNw1NgHYREI5M9A9@dpg-dcq8ge942hec73asvfr0-a/health_log_db_9qd8

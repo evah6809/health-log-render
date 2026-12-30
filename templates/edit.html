@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-7 col-lg-6">
+    <div class="card hl-card p-4">
+      <h1 class="h5 mb-3">記録を編集</h1>
+      <form method="POST">
+        <div class="mb-2">
+          <label class="form-label" for="measured_at">測定日</label>
+          <input class="form-control" id="measured_at" name="measured_at" type="date" value="{{ record.get('measured_at', '') }}" required>
+        </div>
+
+        {% if "bp" in enabled %}
+          <div class="row g-2 mb-2">
+            <div class="col-4">
+              <label class="form-label" for="systolic">最高</label>
+              <input class="form-control" id="systolic" name="systolic" type="number" value="{{ record.get('systolic', '') }}">
+            </div>
+            <div class="col-4">
+              <label class="form-label" for="diastolic">最低</label>
+              <input class="form-control" id="diastolic" name="diastolic" type="number" value="{{ record.get('diastolic', '') }}">
+            </div>
+            <div class="col-4">
+              <label class="form-label" for="pulse">脈拍</label>
+              <input class="form-control" id="pulse" name="pulse" type="number" value="{{ record.get('pulse', '') }}">
+            </div>
+          </div>
+        {% endif %}
+
+        {% if "weight" in enabled %}
+          <div class="mb-2">
+            <label class="form-label" for="weight">体重 (kg)</label>
+            <input class="form-control" id="weight" name="weight" type="number" step="0.1" value="{{ record.get('weight', '') }}">
+          </div>
+        {% endif %}
+
+        {% if "steps" in enabled %}
+          <div class="mb-2">
+            <label class="form-label" for="steps">歩数</label>
+            <input class="form-control" id="steps" name="steps" type="number" value="{{ record.get('steps', '') }}">
+          </div>
+        {% endif %}
+
+        {% if "calories" in enabled %}
+          <div class="mb-2">
+            <label class="form-label" for="calories">カロリー (kcal)</label>
+            <input class="form-control" id="calories" name="calories" type="number" value="{{ record.get('calories', '') }}">
+          </div>
+        {% endif %}
+
+        {% if "memo" in enabled %}
+          <div class="mb-3">
+            <label class="form-label" for="memo">ひとことメモ</label>
+            <input class="form-control" id="memo" name="memo" type="text" value="{{ record.get('memo', '') }}">
+          </div>
+        {% endif %}
+
+        <div class="d-flex gap-2 mt-3">
+          <button class="btn btn-primary" type="submit">更新する</button>
+          <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">キャンセル</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
